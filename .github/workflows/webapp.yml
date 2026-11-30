@@ -1,0 +1,48 @@
+name: webapp
+
+on:
+  push:
+    branches: [main]
+    paths: [webapp/**, .github/workflows/webapp.yml]
+  pull_request:
+    paths: [webapp/**, .github/workflows/webapp.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: webapp-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/fotostudio-webapp
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # svelte-check en de build draaien in de Dockerfile.
+      - name: build
+        working-directory: webapp
+        run: |
+          docker build --pull \
+            --label org.opencontainers.image.source="${{ github.server_url }}/${{ github.repository }}" \
+            --label org.opencontainers.image.revision="${{ github.sha }}" \
+            -t "$IMAGE:${{ github.sha }}" .
+
+      # Versie 0.1.<run>: Renovate in de homelab-repo ziet zo elke nieuwe build.
+      - name: push
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$REGISTRY_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for tag in "0.1.${{ github.run_number }}" latest; do
+            docker tag "$IMAGE:${{ github.sha }}" "$IMAGE:$tag"
+            docker push "$IMAGE:$tag"
+          done
+          echo "Image: $IMAGE:0.1.${{ github.run_number }}" >> "$GITHUB_STEP_SUMMARY"

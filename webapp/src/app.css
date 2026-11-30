@@ -1,0 +1,59 @@
+/* Huisstijl: alle kleuren als CSS-variabelen. De accentkleur kan ook via
+   MERK_KLEUR (omgevingsvariabele) worden gezet; zie +layout.svelte. */
+:root {
+	--accent: #1d4ed8;
+	--accent-tekst: #ffffff;
+	--nav-bg: #16181d;
+	--nav-tekst: #c9cdd3;
+	--nav-actief-bg: #2a2d35;
+	--bg: #f4f5f7;
+	--kaart: #ffffff;
+	--tekst: #16181d;
+	--tekst-zacht: #4b5160;
+	--rand: #c9cdd3;
+	--rand-licht: #eef0f2;
+	--vlak: #e4e6ea;
+	--plaat-geel: #f5c400;
+	--plaat-blauw: #003399;
+	--goed: #15803d;
+	--goed-bg: #dcfce7;
+	--goed-tekst: #166534;
+	--twijfel-bg: #fef3c7;
+	--twijfel-tekst: #92400e;
+	--verplaatst: #b45309;
+	--fout: #b91c1c;
+	--fout-bg: #fee2e2;
+	--radius: 16px;
+	--font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-kop: 'Space Grotesk', var(--font);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--tekst); font-family: var(--font); font-size: 15px; }
+h1 { margin: 0; font-family: var(--font-kop); font-size: 32px; font-weight: 700; }
+h2 { margin: 0; font-size: 17px; font-weight: 700; }
+p { margin: 0; }
+a { color: var(--accent); }
+button, input, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: 0.55; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.kaart { background: var(--kaart); border-radius: var(--radius); padding: 24px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.zacht { color: var(--tekst-zacht); }
+.klein { font-size: 13px; }
+.knop {
+	height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid var(--rand);
+	background: var(--kaart); font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+}
+.knop-primair {
+	height: 52px; padding: 0 24px; border-radius: 12px; border: 0; background: var(--accent); color: var(--accent-tekst);
+	font-size: 16px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none;
+}
+.melding { border-radius: 10px; padding: 10px 14px; font-size: 14px; }
+.melding.fout { background: var(--fout-bg); color: var(--fout); }
+.melding.info { background: var(--vlak); }
+.chip { font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+.chip.zeker { background: var(--goed-bg); color: var(--goed-tekst); }
+.chip.twijfel { background: var(--twijfel-bg); color: var(--twijfel-tekst); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

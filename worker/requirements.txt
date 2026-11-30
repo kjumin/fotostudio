@@ -1,0 +1,6 @@
+# Vastgepind (november 2026). Python 3.10 of nieuwer.
+numpy==2.5.5
+opencv-python-headless==4.14.0.94
+pillow==13.0.0
+pillow-heif==1.9.0
+requests==2.34.2
