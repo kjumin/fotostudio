@@ -58,19 +58,19 @@ schema `fotostudio` (de app maakt de tabellen bij het starten):
 |---|---|
 | `DATABASE_URL` | Postgres, bijv. `postgres://n8n:…@postgres:5432/n8n` |
 | `S3_ENDPOINT` | Garage binnen het cluster, bijv. `http://garage:3900` |
-| `S3_PUBLIC_ENDPOINT` | zoals de browser Garage bereikt (Tailscale-Ingress, pad `/fotos`) |
+| `S3_SIGN_ENDPOINT` | endpoint waarvoor presigned URLs getekend worden (standaard `http://fotostudio-s3`). De browser krijgt alleen pad + query (`/fotos/…`); de proxy voor de app stuurt `/fotos` naar Garage met deze naam als `Host`. Zo werkt dezelfde URL op elk adres van de app. |
 | `S3_ACCESS_KEY_ID`, `S3_SECRET_ACCESS_KEY`, `S3_BUCKET` (`fotos`), `S3_REGION` (`garage`) | |
 | `N8N_WEBHOOK_BASE`, `N8N_WEBHOOK_TOKEN` | bijv. `http://n8n:5678/webhook` |
 | `BEDRIJF_NAAM`, `LOGO_URL`, `MERK_KLEUR` | huisstijl; overige kleuren in `src/app.css` (CSS-variabelen) |
 | `FOTOSTUDIO_DEMO=1` | zonder n8n: de pipeline wordt nagebootst (bewerkt = origineel) |
-| `ORIGIN` | het publieke adres (SvelteKit, voor formulieren/CSRF) |
+| `PROTOCOL_HEADER`, `HOST_HEADER` | achter de proxy: `x-forwarded-proto` en `x-forwarded-host`, zodat SvelteKit het adres kent waarmee de browser binnenkwam (de app heeft er meerdere) |
 
 ## Ontwikkelen
 
 ```sh
 cd webapp
 npm install
-DATABASE_URL=… S3_ENDPOINT=… S3_PUBLIC_ENDPOINT=… S3_ACCESS_KEY_ID=… S3_SECRET_ACCESS_KEY=… FOTOSTUDIO_DEMO=1 npm run dev
+DATABASE_URL=… S3_ENDPOINT=… S3_SIGN_ENDPOINT=<zelfde als S3_ENDPOINT> S3_ACCESS_KEY_ID=… S3_SECRET_ACCESS_KEY=… FOTOSTUDIO_DEMO=1 npm run dev
 npm run check
 ```
 
