@@ -23,9 +23,10 @@ export const config = {
 		get endpoint() {
 			return required('S3_ENDPOINT');
 		},
-		// Zoals de browser Garage ziet (presigned URLs), via de Tailscale-Ingress.
-		get publicEndpoint() {
-			return required('S3_PUBLIC_ENDPOINT');
+		// Endpoint waarvoor presigned URLs getekend worden. Alleen de Host telt:
+		// de nginx in de pod zet die Host richting Garage (zie s3.js).
+		get signEndpoint() {
+			return env.S3_SIGN_ENDPOINT || 'http://fotostudio-s3';
 		},
 		get accessKeyId() {
 			return required('S3_ACCESS_KEY_ID');
